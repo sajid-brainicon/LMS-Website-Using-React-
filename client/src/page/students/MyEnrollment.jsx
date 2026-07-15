@@ -1,6 +1,6 @@
 import React from 'react';
 
-const MyEnrollent = () => {
+const MyEnrollment = () => {
     return (
         <div>
             <h1>My Enrollments</h1>
@@ -8,4 +8,4 @@ const MyEnrollent = () => {
     );
 };
 
-export default MyEnrollent;
+export default MyEnrollment;
