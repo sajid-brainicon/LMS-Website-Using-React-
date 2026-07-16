@@ -1,1 +1,127 @@
 @import "tailwindcss";
+
+/* ---------------------------------------------------------------------------
+ * Tailwind v4 reads its theme from CSS, not tailwind.config.js.
+ * Delete tailwind.config.js — it is being ignored entirely.
+ * ------------------------------------------------------------------------ */
+@theme {
+  /* Brand: light purple. Change these six values and every page follows.
+     That is the whole point — do not hardcode purple-400 in components. */
+  --color-brand-50: #f7f5ff;  /* page wash, lightest */
+  --color-brand-100: #ebe5ff; /* section backgrounds, navbar */
+  --color-brand-200: #d8ccfe; /* borders, dividers */
+  --color-brand-500: #7f5af0; /* hover, accents */
+  --color-brand-600: #6d47e8; /* buttons, links — replaces blue-600 */
+  --color-brand-700: #5735cf; /* button hover */
+
+  --text-default: 15px;
+  --text-default--line-height: 21px;
+
+  --text-course-details-heading-small: 26px;
+  --text-course-details-heading-small--line-height: 36px;
+
+  --text-course-details-heading-large: 36px;
+  --text-course-details-heading-large--line-height: 44px;
+
+  --text-home-heading-small: 28px;
+  --text-home-heading-small--line-height: 34px;
+
+  --text-home-heading-large: 48px;
+  --text-home-heading-large--line-height: 56px;
+}
+
+/* ---------------------------------------------------------------------------
+ * Scroll behaviour
+ * ------------------------------------------------------------------------ */
+
+/* `proximity`, not `mandatory`. Mandatory forces the browser to land on a snap
+   point, so any section taller than the viewport becomes partly unreachable —
+   which is most of yours once a course grid is in there. Proximity snaps only
+   when you already stopped nearby, and gets out of the way otherwise. */
+html.snap-pages {
+  scroll-snap-type: y proximity;
+}
+
+.snap-section {
+  scroll-snap-align: start;
+}
+
+/* ---------------------------------------------------------------------------
+ * Reveal on scroll. Driven by a class the Reveal component toggles.
+ * ------------------------------------------------------------------------ */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition:
+    opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* Not optional. Vestibular disorders are real and this costs six lines. */
+@media (prefers-reduced-motion: reduce) {
+  html.snap-pages {
+    scroll-snap-type: none;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+ * Rich text — courseDescription is HTML from the database, so it needs real
+ * element styles. Your assets/rich-text-css.txt, moved somewhere it loads.
+ * ------------------------------------------------------------------------ */
+.rich-text { font-size: 15px; color: #7a7b7d; }
+.rich-text p { margin-bottom: 16px; }
+.rich-text h1 { font-size: 36px; font-weight: 800; color: #252525; margin: 32px 0; }
+.rich-text h2 { font-size: 22px; font-weight: 700; color: #252525; margin: 24px 0; }
+.rich-text h3 { font-size: 18px; font-weight: 600; color: #333333; margin: 20px 0; }
+.rich-text h4 { font-size: 16px; font-weight: 500; color: #444444; margin: 16px 0; }
+.rich-text h5 { font-size: 14px; font-weight: 400; color: #555555; margin: 12px 0; }
+.rich-text h6 { font-size: 12px; font-weight: 400; color: #666666; margin: 8px 0; }
+.rich-text strong { font-weight: 700; }
+.rich-text ol { margin-left: 30px; list-style-type: decimal; }
+.rich-text ul { margin-left: 30px; list-style-type: disc; }
+.rich-text li { margin-bottom: 8px; }
+
+@keyframes floating {
+  0% {
+    transform: translateY(0px);
+  }
+
+  50% {
+    transform: translateY(-10px);
+  }
+
+  100% {
+    transform: translateY(0px);
+  }
+}
+
+.float1 {
+  animation: floating 4s ease-in-out infinite;
+}
+
+.float2 {
+  animation: floating 5s ease-in-out infinite;
+}
+
+.float3 {
+  animation: floating 4.5s ease-in-out infinite;
+}
+
+.float4 {
+  animation: floating 6s ease-in-out infinite;
+}
+
+.float5 {
+  animation: floating 5.5s ease-in-out infinite;
+}
+

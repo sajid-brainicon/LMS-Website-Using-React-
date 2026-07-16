@@ -11,7 +11,7 @@ const Footer = () => {
          
           <div>
             <img
-              src={assets.logo_dark}
+              src={assets.logo}
               alt="Edemy Logo"
               className="h-8 mb-6"
             />
